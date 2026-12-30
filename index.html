@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>구미 학교급식 | 학교별 식단 조회</title>
+<meta name="description" content="구미시 103개 초·중·고등학교의 나이스 급식 식단과 영양정보를 날짜별로 조회합니다.">
+<style>
+:root{--bg:#f6f7f3;--white:#fff;--ink:#192f26;--muted:#647269;--accent:#226748;--accent-dark:#174f37;--line:#e2e8df;--soft:#e8f2e8;--orange:#be5d2b;--radius:21px;--shadow:0 4px 18px rgba(26,49,38,.045)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.5}button,input{font:inherit}button,a,input{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{opacity:.48;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #81b89b;outline-offset:2px}button{border:0;transition:background .15s,color .15s}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.top{border-bottom:1px solid var(--line);background:var(--white)}.top-inner{max-width:1320px;margin:auto;padding:15px 32px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:21px;font-weight:800;letter-spacing:-.8px;display:flex;align-items:center;gap:10px;color:var(--ink);white-space:nowrap}.brand-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:var(--accent);font-size:20px}.head-actions{display:flex;align-items:center;gap:12px}.api-status{font-size:14px;color:var(--muted);white-space:nowrap;display:flex;gap:7px;align-items:center}.api-status i{background:#d69147;width:8px;height:8px;border-radius:100%}.api-status.keyed i{background:#228451}.shell{max-width:1320px;margin:auto;padding:36px 32px 20px}.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:6px 0 30px;padding:0 3px}.eyebrow{font-size:14px;font-weight:750;letter-spacing:.05em;color:var(--accent);margin:0 0 6px}h1,h2,p{margin:0}h1{font-size:clamp(32px,4.4vw,56px);letter-spacing:-.065em;font-weight:850;line-height:1.15}.intro-desc{margin-top:12px;color:var(--muted);font-size:16px;letter-spacing:-.25px}.counts{display:flex;align-items:center;gap:0;flex-shrink:0;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:13px 7px;box-shadow:var(--shadow)}.counts div{min-width:90px;text-align:center;padding:2px 15px;display:flex;flex-direction:column;line-height:1.25}.counts div+div{border-left:1px solid var(--line)}.counts strong{font-size:29px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}.counts span{font-size:13px;color:var(--muted);margin-top:6px}.dashboard{display:grid;grid-template-columns:320px minmax(0,1fr);gap:22px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.school-panel{padding:19px 16px 10px;position:sticky;top:16px}.panel-head,.selected-header,.result-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-head h2{font-size:20px;letter-spacing:-.6px}.panel-head p,.muted{color:var(--muted);font-size:14px}.panel-head p{margin-top:3px}.search-box{display:flex;gap:9px;align-items:center;border:1px solid var(--line);background:#fafbf9;border-radius:13px;padding:9px 11px;margin:18px 0 13px}.search-box span{font-size:25px;line-height:1;color:var(--muted)}.search-box input{border:0;background:transparent;width:100%;min-width:0;outline:0;color:var(--ink)}.search-box:focus-within{border-color:#79ad8c}.filter-group{display:flex;gap:4px;background:#edf0eb;border-radius:12px;padding:4px}.filter-group button{flex:1;white-space:nowrap;border-radius:9px;background:transparent;color:#627066;font-size:14px;padding:8px 7px;font-weight:650}.filter-group button.active{color:var(--accent-dark);background:white;box-shadow:0 1px 4px #ccd7cd}.school-list{max-height:525px;overflow:auto;padding:8px 3px 3px 0;margin:8px -3px 0 0;scrollbar-width:thin;scrollbar-color:#c5d3c6 transparent}.school-row{display:flex;align-items:center;gap:9px;padding:10px 9px;border-radius:11px;width:100%;text-align:left;background:white;color:var(--ink);min-height:52px}.school-row:hover{background:#f2f6f1}.school-row.selected{background:var(--soft);color:var(--accent-dark)}.school-row .name{font-weight:700;font-size:15px;flex:1;letter-spacing:-.3px}.school-row .level-dot{font-size:12px;padding:3px 6px;border-radius:6px;background:#edf1ea;color:#598164;flex-shrink:0}.school-row .level-dot.middle{background:#e7eef6;color:#4b6e91}.school-row .level-dot.high{background:#fbefe2;color:#915e33}.school-row .star{font-size:18px;color:#a98127}.list-footer{border-top:1px solid var(--line);padding:13px 5px;font-size:13px}.content{min-width:0;display:grid;gap:19px}.selection{padding:23px 25px}.selected-header{margin-bottom:19px}.school-level{font-size:14px;color:var(--accent);font-weight:700;margin-bottom:4px}.selected-header h2{font-size:clamp(25px,3.1vw,35px);letter-spacing:-.055em;line-height:1.22}.selected-header .muted{margin-top:5px}.favorite-btn{font-size:28px;color:var(--accent);background:var(--soft);border-radius:13px;min-width:47px;height:47px}.favorite-btn[aria-pressed="true"]{color:#947217;background:#fff5d2}.date-tools,.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.date-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.date-controls input{border:1px solid var(--line);border-radius:10px;padding:9px 10px;color:var(--ink);background:#fff;min-height:43px;min-width:145px;font-weight:650}.outline,.secondary,.primary{font-size:14px;border-radius:11px;padding:9px 13px;white-space:nowrap;font-weight:700;min-height:42px}.outline{background:white;border:1px solid var(--line);color:var(--muted)}.outline:hover,.secondary:hover{background:#eaf0e8;color:var(--accent-dark)}.icon-btn{min-width:38px;padding:7px 10px;font-size:20px;line-height:1.2}.panel-head .icon-btn{font-size:15px;padding:8px;display:flex;gap:4px;align-items:center}.panel-head .icon-btn[aria-pressed="true"]{background:#fff5d2;color:#8a6815;border-color:#f4e6be}.secondary{background:#eff3ee;color:var(--accent-dark)}.primary{background:var(--accent);color:#fff}.primary:hover:not(:disabled){background:var(--accent-dark)}.small{min-height:38px;padding:7px 12px}.period{min-width:178px}.toolbar{margin-top:16px;padding-top:17px;border-top:1px solid var(--line)}.meal-options{display:flex;gap:7px;flex-wrap:wrap}.meal-options button{border:1px solid var(--line);border-radius:20px;background:white;color:var(--muted);font-size:14px;padding:7px 13px;font-weight:650}.meal-options button.active{background:var(--soft);border-color:#c7ddc9;color:var(--accent-dark)}.query-actions{display:flex;gap:8px;align-items:center}.results{min-width:0}.result-top{padding:1px 3px 13px}.result-top h2{font-size:22px;letter-spacing:-.6px}.result-top .muted{margin-top:3px}.count-pill{font-size:13px;color:var(--accent);background:#e6efe4;padding:6px 11px;border-radius:20px;white-space:nowrap}.count-pill:empty{display:none}.meal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.meal-grid.single{grid-template-columns:minmax(0,1fr)}.meal-card{padding:22px;display:flex;flex-direction:column;gap:14px;overflow:hidden}.meal-card-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.meal-type{color:var(--accent);font-size:14px;font-weight:800;display:flex;align-items:center;gap:7px}.meal-title{font-weight:800;font-size:21px;letter-spacing:-.6px;margin-top:4px}.cal{font-weight:800;font-size:20px;color:var(--accent-dark);white-space:nowrap}.meal-card ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 17px}.meal-card li{padding:8px 0;border-bottom:1px solid #eef1ed;font-size:16px;overflow-wrap:anywhere}.meal-card .dish-code{font-size:12px;color:var(--muted);margin-left:5px;white-space:normal}.nutrition{background:#f2f6ef;border-radius:13px;padding:13px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.nutri-item{display:flex;flex-direction:column;gap:2px}.nutri-item small{font-size:12px;color:var(--muted)}.nutri-item strong{font-size:17px;color:var(--accent-dark)}details>summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:14px}details p{margin-top:8px;line-height:1.6}.meal-detail{border-top:1px solid var(--line);padding-top:12px}.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:5px 15px;margin-top:12px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}.allergens{padding:17px 20px}.allergens #allergenList{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:6px 10px;margin:14px 0;font-size:14px}.allergens .muted{font-size:13px}.empty-state{text-align:center;padding:42px 20px;color:var(--muted)}.empty-state h3{color:var(--ink);font-size:19px;margin:10px 0 5px}.empty-state p{margin:6px 0;max-width:540px;margin-inline:auto}.empty-state .state-icon{width:50px;height:50px;border-radius:15px;background:var(--soft);margin:auto;display:grid;place-items:center;font-size:25px}.empty-state button{margin-top:16px}.loading-spinner{width:34px;height:34px;border:3px solid #dfe9df;border-top-color:var(--accent);border-radius:100%;animation:spin .8s linear infinite;margin:auto}@keyframes spin{to{transform:rotate(360deg)}}.period-day{margin:15px 0 7px;font-size:15px;color:var(--muted);font-weight:700}.result-note{font-size:13px;color:var(--muted);margin-top:11px}.error{border-color:#ebcdb6}.empty-list{padding:24px 8px;text-align:center;color:var(--muted);font-size:14px}footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:7px;color:var(--muted);border-top:1px solid var(--line);margin-top:30px;padding-top:15px;font-size:13px}dialog{border:1px solid var(--line);border-radius:20px;padding:24px;max-width:min(520px,92vw);color:var(--ink);box-shadow:0 16px 70px #1e382c33}dialog::backdrop{background:#18352666}dialog p{font-size:15px;margin:10px 0;color:var(--muted)}.dialog-header{display:flex;justify-content:space-between;align-items:center}.dialog-header h2{font-size:23px}.close{font-size:26px;background:none;color:var(--muted);padding:0 4px;line-height:1}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:22px}dialog input{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:5px}dialog label{font-weight:700;font-size:14px}
+@media(max-width:950px){.dashboard{grid-template-columns:270px minmax(0,1fr);gap:15px}.shell{padding:28px 20px 20px}.intro{align-items:flex-start}.counts div{min-width:67px;padding:2px 9px}.counts strong{font-size:25px}.counts span{font-size:12px}.selection{padding:18px}.meal-grid{grid-template-columns:1fr}.school-panel{padding:15px 12px 8px}}
+@media(max-width:680px){.top-inner{padding:12px 15px}.brand{font-size:18px;gap:7px}.brand-icon{width:32px;height:32px;font-size:17px}.api-status{font-size:12px;display:none}.shell{padding:22px 14px 16px}.intro{display:block;margin:0 1px 18px}.intro h1{font-size:36px}.intro-desc{font-size:15px;margin:8px 0 14px}.counts{width:100%;justify-content:space-around;padding:10px 5px}.counts div{flex:1}.counts strong{font-size:24px}.dashboard{display:flex;flex-direction:column;gap:14px}.school-panel{width:100%;position:static;padding:13px 12px 6px}.school-list{max-height:210px}.school-row{min-height:48px}.search-box{margin:11px 0 9px}.list-footer{padding:9px 5px}.content{width:100%;gap:13px}.selection{padding:17px 13px}.date-tools{align-items:stretch}.date-controls{flex:1;justify-content:space-between;gap:5px}.date-controls input{flex:1;min-width:125px;padding:8px 5px}.period{width:100%;min-width:0}.toolbar{padding-top:11px;margin-top:12px;gap:10px}.query-actions{flex:1;justify-content:flex-end}.meal-options{gap:5px}.meal-options button{padding:7px 10px}.meal-card{padding:16px}.meal-card ul{grid-template-columns:1fr}.meal-title{font-size:19px}.counts div+div{border-left:1px solid var(--line)}footer{font-size:12px}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner"><a class="brand" href="./"><span class="brand-icon" aria-hidden="true">🍴</span><span>구미 학교급식</span></a><div class="head-actions"><span class="api-status" id="apiStatus"><i></i> 나이스 제한 조회</span><button id="settings" class="secondary small">API 설정</button></div></div></header>
+<main class="shell">
+<section class="intro"><div><p class="eyebrow">경상북도 구미시</p><h1>우리 학교, 오늘의 식단.</h1><p class="intro-desc">학교를 선택해 날짜별 급식과 영양정보를 확인하세요.</p></div><div class="counts" aria-label="구미시 학교현황"><div><strong>52</strong><span>초등학교</span></div><div><strong>30</strong><span>중학교</span></div><div><strong>21</strong><span>고등학교</span></div></div></section>
+<div class="dashboard">
+<aside class="school-panel panel" aria-label="학교 선택">
+<div class="panel-head"><div><h2>학교 선택</h2><p id="schoolCount">전체 103개교</p></div><button id="favFilter" class="outline icon-btn" title="즐겨찾기 학교만 보기" aria-pressed="false">☆ <span>즐겨찾기</span></button></div>
+<div class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="학교명 검색" aria-label="학교명 검색" autocomplete="off"></div>
+<div class="filter-group" id="schoolFilters" aria-label="학교급">
+<button class="active" data-level="전체">전체</button><button data-level="초등학교">초등</button><button data-level="중학교">중등</button><button data-level="고등학교">고등</button>
+</div>
+<div id="schoolList" class="school-list"></div>
+<div class="list-footer"><a href="https://www.gbe.kr/gm/cm/cntnts/cntntsView.do?cntntsId=4449&mi=9588" target="_blank" rel="noopener">구미교육지원청 학교현황</a></div>
+</aside>
+<section class="content" aria-label="급식 조회">
+<div class="selection panel">
+<div class="selected-header"><div><p id="selectedLevel" class="school-level">초등학교</p><h2 id="selectedName">구미초등학교</h2><p id="schoolMeta" class="muted"></p></div><button id="favorite" class="favorite-btn" aria-label="즐겨찾기 추가" aria-pressed="false">☆</button></div>
+<div class="date-tools"><div class="date-controls"><button id="prev" class="icon-btn outline" aria-label="이전 기간">‹</button><input type="date" id="date" aria-label="조회 날짜"><button id="next" class="icon-btn outline" aria-label="다음 기간">›</button><button id="today" class="outline">오늘</button></div><div class="filter-group period" id="periodFilters" aria-label="조회 기간"><button data-period="day" class="active">일간</button><button data-period="week">주간</button><button data-period="month">월간</button></div></div>
+<div class="toolbar"><div class="meal-options" id="mealFilters" aria-label="식사 구분"><button data-meal="all" class="active">전체</button><button data-meal="1">조식</button><button data-meal="2">중식</button><button data-meal="3">석식</button></div><div class="query-actions"><button class="secondary" id="refresh">새로고침</button><button class="primary" id="export" disabled>CSV 저장</button></div></div>
+</div>
+<section class="results" aria-live="polite">
+<div class="result-top"><div><h2 id="resultTitle">급식 식단</h2><p id="resultSubtitle" class="muted">나이스 교육정보 개방 포털</p></div><span id="resultCount" class="count-pill"></span></div>
+<div id="result"></div>
+</section>
+<details class="allergens panel"><summary>알레르기 유발 식재료 번호 안내</summary><div id="allergenList"></div><p class="muted">알레르기가 있는 경우 반드시 학교의 공식 식단표 및 급식실에 확인하세요.</p></details>
+</section>
+</div>
+<footer><span>데이터 출처: <a target="_blank" rel="noopener" href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17320190722180924242823&infSeq=2">나이스 급식식단정보</a> · <a target="_blank" rel="noopener" href="https://www.gbe.kr/gm/cm/cntnts/cntntsView.do?cntntsId=4449&mi=9588">구미교육지원청</a></span><span>학교별 제공 여부에 따라 조회 결과가 다를 수 있습니다.</span></footer>
+</main>
+<dialog id="apiDialog"><form method="dialog"><div class="dialog-header"><h2>나이스 API 설정</h2><button value="cancel" aria-label="닫기" class="close">×</button></div><p>인증키 없이 일간 식단을 제한 조회할 수 있습니다. 나이스 공식 API 인증키를 입력하면 주간·월간 식단도 조회할 수 있습니다.</p><p><a target="_blank" rel="noopener" href="https://open.neis.go.kr/portal/mainPage.do">나이스 교육정보 개방 포털에서 인증키 신청</a></p><label for="key">API 인증키</label><input id="key" type="password" autocomplete="off" placeholder="발급받은 인증키"><p class="muted">인증키는 현재 페이지의 메모리에만 저장되며, 나이스 서버로 직접 전송됩니다. 새로고침하면 초기화됩니다.</p><div class="dialog-actions"><button id="removeKey" value="remove" class="secondary">인증키 해제</button><button id="applyKey" value="apply" class="primary">적용</button></div></form></dialog>
+<script>
+"use strict";
+const schoolGroups = {
+ "초등학교":"구미 광평 상모 선주 금오 인동 옥계 구평 구미신평 도산 비산 송정 지산 신기 형곡 황상 형일 도량 형남 양포 인의 야은 오태 원남 구평남부 구미사곡 도봉 진평 구미오산 천생 구미왕산 구미봉곡 정수 옥계동부 해마루 선산 무을 옥성 덕촌 도개 해평 산동 장천 고아 구운 남계 원호 문장 구미문성 구미인덕 구미신당 구미원당",
+ "중학교":"구미 인동 금오 구미여자 송정여자 형곡 형남 구미신평 진평 도송 옥계 상모 봉곡 선주 천생 오태 광평 옥계동부 선산 무을 산동 해마루 구미인덕 구미원당 구미문성 경구 오상 현일 해평 도개",
+ "고등학교":"구미전자공업 구미 구미여자 금오 인동 상모 사곡 선주 형곡 구미정보 구미여자상업 금오공업 선산 경북외국어 경북생활과학 구미산동 경구 구미제일 오상 도개 현일"
+};
+const schools=Object.entries(schoolGroups).flatMap(([level,names])=>names.split(" ").map(n=>({name:n+level,level}))).sort((a,b)=>a.name.localeCompare(b.name,"ko"));
+const $=id=>document.getElementById(id);
+const allergens=["난류","우유","메밀","땅콩","대두","밀","고등어","게","새우","돼지고기","복숭아","토마토","아황산류","호두","닭고기","쇠고기","오징어","조개류","잣"];
+const dateKST=()=> new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+const parseDate=s=>new Date(s+"T12:00:00");
+const dateStr=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+const ymd=s=>s.replaceAll("-","");
+const humanDate=s=>parseDate(s).toLocaleDateString("ko-KR",{year:"numeric",month:"long",day:"numeric",weekday:"long"});
+const shortDate=s=>s.slice(0,4)+"-"+s.slice(4,6)+"-"+s.slice(6,8);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const lines=s=>String(s??"").split(/<br\s*\/?\s*>|\r?\n/gi).map(t=>t.replace(/<[^>]*>/g,"").trim()).filter(Boolean);
+let favs=new Set();
+try{favs=new Set(JSON.parse(localStorage.getItem("gumiFavorites")||"[]"))}catch{}
+let selected=schools.find(s=>s.name==="구미초등학교"), level="전체", favoritesOnly=false, period="day", meal="all", apiKey="", data=[], loadedRange=null, loadedAt=null, controller=null, serial=0;
+const schoolCache=new Map();
+const cache=new Map();
+function setActive(container,key,val){document.querySelectorAll("#"+container+" button").forEach(b=>{const active=b.dataset[key]===val;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))})}
+function showList(){
+ const q=$("search").value.trim().replace(/\s/g,"").toLowerCase();
+ const filtered=schools.filter(s=>(level==="전체"||s.level===level)&&(!favoritesOnly||favs.has(s.name))&&s.name.toLowerCase().includes(q));
+ $("schoolCount").textContent=(level==="전체"?"전체":level)+" "+filtered.length+"개교";
+ $("schoolList").replaceChildren();
+ if(!filtered.length){$("schoolList").innerHTML='<div class="empty-list">조건에 맞는 학교가 없습니다.</div>';return}
+ const frag=document.createDocumentFragment();
+ for(const s of filtered){
+  const b=document.createElement("button");b.className="school-row"+(s.name===selected.name?" selected":"");b.setAttribute("aria-pressed",String(s.name===selected.name));
+  const className=s.level==="중학교"?"middle":s.level==="고등학교"?"high":"";
+  b.innerHTML='<span class="level-dot '+className+'">'+esc(s.level==="초등학교"?"초등":s.level==="중학교"?"중등":"고등")+'</span><span class="name">'+esc(s.name)+'</span>'+(favs.has(s.name)?'<span class="star">★</span>':'');
+  b.onclick=()=>{selected=s;showList();showSelected();loadMeals();if(matchMedia("(max-width:680px)").matches)document.querySelector(".selection").scrollIntoView({behavior:"smooth",block:"start"})};frag.append(b);
+ }
+ $("schoolList").append(frag);
+}
+function showSelected(){
+ $("selectedName").textContent=selected.name;$("selectedLevel").textContent=selected.level;
+ const info=schoolCache.get(selected.name);
+ $("schoolMeta").replaceChildren();
+ if(info){$("schoolMeta").textContent=info.ORG_RDNMA||"";const site=String(info.HMPG_ADRES||"");if(/^https?:\/\//i.test(site)){const a=document.createElement("a");a.href=site;a.target="_blank";a.rel="noopener";a.textContent="학교 홈페이지";$("schoolMeta").append(" · ",a)}}
+ const active=favs.has(selected.name);$("favorite").textContent=active?"★":"☆";$("favorite").setAttribute("aria-pressed",String(active));$("favorite").setAttribute("aria-label",active?"즐겨찾기 해제":"즐겨찾기 추가");
+}
+function range(){
+ const s=$("date").value||dateKST(),d=parseDate(s);let from=s,to=s;
+ if(period==="week"){let a=new Date(d),b=new Date(d);a.setDate(a.getDate()-((a.getDay()+6)%7));b=new Date(a);b.setDate(b.getDate()+6);from=dateStr(a);to=dateStr(b)}
+ if(period==="month"){from=dateStr(new Date(d.getFullYear(),d.getMonth(),1,12));to=dateStr(new Date(d.getFullYear(),d.getMonth()+1,0,12))}
+ return {from,to};
+}
+function describeRange(r){return r.from===r.to?humanDate(r.from):r.from.replaceAll("-",".")+" – "+r.to.replaceAll("-",".")}
+function state(icon,title,msg,action,err=false){
+ $("result").innerHTML='<div class="empty-state panel '+(err?"error":"")+'"><div class="state-icon">'+esc(icon)+'</div><h3>'+esc(title)+'</h3><p>'+esc(msg)+'</p>'+(action?'<button class="primary" id="stateAction">'+esc(action.label)+'</button>':'')+'</div>';
+ if(action)$("stateAction").onclick=action.fn;
+}
+function apiError(code,msg){if(code==="ERROR-290"||code==="INFO-300")return "인증키가 유효하지 않거나 사용이 제한되었습니다. API 설정을 확인하세요.";return "나이스 API 응답: "+(msg||code||"알 수 없는 오류")}
+async function callApi(service,params,signal){
+ const url=new URL("https://open.neis.go.kr/hub/"+service);
+ const query={Type:"json",pIndex:"1",pSize:apiKey?"1000":"5",ATPT_OFCDC_SC_CODE:"R10",...params};if(apiKey)query.KEY=apiKey;url.search=new URLSearchParams(query);
+ const response=await fetch(url,{signal,cache:"no-store",credentials:"omit"});
+ if(!response.ok)throw new Error("나이스 서버 연결에 실패했습니다. (HTTP "+response.status+")");
+ const json=await response.json();
+ if(json.RESULT){if(json.RESULT.CODE==="INFO-200")return [];throw new Error(apiError(json.RESULT.CODE,json.RESULT.MESSAGE))}
+ const body=json[service];if(!Array.isArray(body))throw new Error("나이스의 응답 형식을 확인할 수 없습니다.");
+ const head=body.find(x=>Array.isArray(x.head))?.head||[];const result=head.find(x=>x.RESULT)?.RESULT;
+ if(result&&result.CODE!=="INFO-000"&&result.CODE!=="INFO-100")throw new Error(apiError(result.CODE,result.MESSAGE));
+ const rows=body.find(x=>Array.isArray(x.row))?.row||[];
+ const total=head.find(x=>x.list_total_count!=null)?.list_total_count;
+ if(apiKey&&total>rows.length)throw new Error("응답 건수 제한으로 전체 데이터를 불러오지 못했습니다.");
+ return rows;
+}
+async function getSchool(s,signal){
+ if(schoolCache.has(s.name))return schoolCache.get(s.name);
+ const rows=await callApi("schoolInfo",{SCHUL_NM:s.name,SCHUL_KND_SC_NM:s.level},signal);
+ let info=rows.find(r=>r.SCHUL_NM===s.name&&r.SCHUL_KND_SC_NM===s.level&&/구미시/.test(r.ORG_RDNMA||""));
+ if(!info)throw new Error("해당 학교의 나이스 코드를 확인하지 못했습니다. 학교명 또는 나이스 공개 상태를 확인하세요.");
+ schoolCache.set(s.name,info);return info;
+}
+async function loadMeals(force=false){
+ const id=++serial;if(controller)controller.abort();controller=new AbortController();
+ const signal=controller.signal,s=selected,r=range();
+ data=[];loadedRange=null;loadedAt=null;$("export").disabled=true;
+ $("resultTitle").textContent=period==="day"?"급식 식단":period==="week"?"주간 식단":"월간 식단";
+ $("resultSubtitle").textContent=describeRange(r);$("resultCount").textContent="";
+ if(period!=="day"&&!apiKey){state("🔑","인증키가 필요합니다","주간·월간 식단은 5건 제한 없이 조회해야 하므로 나이스 공식 인증키를 입력해 주세요.",{label:"API 설정",fn:openSettings});return}
+ $("result").innerHTML='<div class="empty-state panel"><div class="loading-spinner"></div><h3>식단을 불러오는 중입니다</h3><p>나이스에서 학교별 급식정보를 조회하고 있습니다.</p></div>';
+ const cacheKey=s.name+"|"+r.from+"|"+r.to+"|"+(apiKey?"key":"sample");
+ try{
+  if(!force&&cache.has(cacheKey)&&Date.now()-cache.get(cacheKey).time<5*60*1000){const item=cache.get(cacheKey);data=item.rows;loadedAt=item.time}
+  else{
+   const info=await getSchool(s,signal);if(id!==serial)return;showSelected();
+   let params={SD_SCHUL_CODE:info.SD_SCHUL_CODE};if(period==="day")params.MLSV_YMD=ymd(r.from);else{params.MLSV_FROM_YMD=ymd(r.from);params.MLSV_TO_YMD=ymd(r.to)}
+   const rows=await callApi("mealServiceDietInfo",params,signal);if(id!==serial)return;
+   data=rows.filter(x=>x.SD_SCHUL_CODE===info.SD_SCHUL_CODE&&x.MLSV_YMD>=ymd(r.from)&&x.MLSV_YMD<=ymd(r.to)).sort((a,b)=>a.MLSV_YMD.localeCompare(b.MLSV_YMD)||Number(a.MMEAL_SC_CODE)-Number(b.MMEAL_SC_CODE));loadedAt=Date.now();cache.set(cacheKey,{rows:data,time:loadedAt})
+  }
+  if(id!==serial)return;loadedRange=r;renderMeals();
+ }catch(e){if(id!==serial||e.name==="AbortError")return;state("!", "급식정보를 불러오지 못했습니다",e.message==="Failed to fetch"?"인터넷 연결 또는 나이스 API 상태를 확인하세요.":e.message,{label:"다시 조회",fn:()=>loadMeals(true)},true)}
+}
+function dishHTML(dish){const m=dish.match(/^(.*?)\s*\(([\d.\s]+)\)\s*$/);return m?esc(m[1])+'<span class="dish-code">('+esc(m[2])+')</span>':esc(dish)}
+function cardHTML(x){
+ const dishes=lines(x.DDISH_NM),n=lines(x.NTR_INFO),origin=lines(x.ORPLC_INFO);
+ const macros=["탄수화물","단백질","지방"].map(name=>({name,value:n.find(z=>z.startsWith(name))?.split(":").slice(1).join(":").trim()}));
+ const emoji={"1":"☀️","2":"🍽️","3":"🌙"}[x.MMEAL_SC_CODE]||"🍽️";
+ return '<article class="meal-card panel"><div class="meal-card-head"><div><p class="meal-type">'+emoji+' '+esc(x.MMEAL_SC_NM)+'</p><h3 class="meal-title">급식 메뉴</h3></div><div class="cal">'+esc(x.CAL_INFO||"열량 미제공")+'</div></div><ul>'+dishes.map(d=>"<li>"+dishHTML(d)+"</li>").join("")+'</ul>'+(macros.some(m=>m.value)?'<div class="nutrition">'+macros.map(m=>'<div class="nutri-item"><small>'+m.name+'</small><strong>'+esc(m.value?m.value+" g":"—")+'</strong></div>').join("")+'</div>':'')+'<details class="meal-detail"><summary>전체 영양성분 보기</summary><div class="detail-grid">'+(n.length?n.map(t=>"<span>"+esc(t)+"</span>").join(""):"제공된 정보 없음")+'</div></details><details class="meal-detail"><summary>원산지 정보 보기</summary><div class="detail-grid">'+(origin.length?origin.map(t=>"<span>"+esc(t)+"</span>").join(""):"제공된 정보 없음")+'</div></details></article>';
+}
+function visibleRows(){return data.filter(x=>meal==="all"||String(x.MMEAL_SC_CODE)===meal)}
+function renderMeals(){
+ if(!loadedRange)return;
+ const rows=visibleRows();$("resultCount").textContent=rows.length+"건";$("export").disabled=!rows.length;
+ if(!rows.length){state("🍽️","등록된 급식정보가 없습니다",data.length?"선택한 식사 구분의 급식정보가 없습니다. 전체 식사로 변경하거나 다른 날짜를 선택하세요.":"방학·주말·공휴일이거나 학교가 아직 식단을 공개하지 않았을 수 있습니다. 다른 날짜를 선택해 보세요.");return}
+ const groups=new Map();for(const row of rows){if(!groups.has(row.MLSV_YMD))groups.set(row.MLSV_YMD,[]);groups.get(row.MLSV_YMD).push(row)}
+ let html="";for(const [date,items] of groups){if(period!=="day")html+='<h3 class="period-day">'+esc(humanDate(shortDate(date)))+'</h3>';html+='<div class="meal-grid '+(items.length===1?"single":"")+'">'+items.map(cardHTML).join("")+'</div>'}
+ html+='<p class="result-note">조회 시각: '+esc(new Date(loadedAt).toLocaleString("ko-KR",{timeZone:"Asia/Seoul"}))+' · '+(apiKey?"인증키 사용":"인증키 없는 제한 조회(일간 최대 5건)")+' · 식단 변경 가능</p>';
+ $("result").innerHTML=html;
+}
+function openSettings(){ $("key").value=apiKey;$("apiDialog").showModal() }
+function updateApiStatus(){ $("apiStatus").innerHTML='<i></i> '+(apiKey?"나이스 인증키 사용":"나이스 제한 조회");$("apiStatus").classList.toggle("keyed",!!apiKey)}
+$("settings").onclick=openSettings;
+$("apiDialog").addEventListener("close",()=>{const v=$("apiDialog").returnValue;if(v==="apply"||v==="remove"){apiKey=v==="apply"?$("key").value.trim():"";$("key").value="";cache.clear();schoolCache.clear();updateApiStatus();showSelected();loadMeals()}})
+$("favorite").onclick=()=>{favs.has(selected.name)?favs.delete(selected.name):favs.add(selected.name);try{localStorage.setItem("gumiFavorites",JSON.stringify([...favs]))}catch{}showSelected();showList()};
+$("favFilter").onclick=()=>{favoritesOnly=!favoritesOnly;$("favFilter").setAttribute("aria-pressed",String(favoritesOnly));$("favFilter").innerHTML=(favoritesOnly?"★":"☆")+' <span>즐겨찾기</span>';showList()};
+$("search").oninput=showList;
+document.querySelectorAll("#schoolFilters button").forEach(b=>b.onclick=()=>{level=b.dataset.level;setActive("schoolFilters","level",level);showList()});
+document.querySelectorAll("#periodFilters button").forEach(b=>b.onclick=()=>{period=b.dataset.period;setActive("periodFilters","period",period);loadMeals()});
+document.querySelectorAll("#mealFilters button").forEach(b=>b.onclick=()=>{meal=b.dataset.meal;setActive("mealFilters","meal",meal);renderMeals()});
+function shift(n){const d=parseDate($("date").value||dateKST());if(period==="month"){d.setDate(1);d.setMonth(d.getMonth()+n)}else d.setDate(d.getDate()+n*(period==="week"?7:1));$("date").value=dateStr(d);loadMeals()}
+$("prev").onclick=()=>shift(-1);$("next").onclick=()=>shift(1);$("today").onclick=()=>{$("date").value=dateKST();loadMeals()};$("date").onchange=()=>{if(!$("date").value)$("date").value=dateKST();loadMeals()};$("refresh").onclick=()=>loadMeals(true);
+$("export").onclick=()=>{const rows=visibleRows();if(!rows.length)return;const csvCell=v=>{let s=String(v??"");if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};const fields=["학교명","날짜","식사","메뉴","열량","영양정보","원산지"];
+const result=[fields,...rows.map(x=>[x.SCHUL_NM,shortDate(x.MLSV_YMD),x.MMEAL_SC_NM,lines(x.DDISH_NM).join(" / "),x.CAL_INFO,lines(x.NTR_INFO).join(" / "),lines(x.ORPLC_INFO).join(" / ")])].map(row=>row.map(csvCell).join(",")).join("\r\n");
+const url=URL.createObjectURL(new Blob(["\uFEFF",result],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download=selected.name+"_"+loadedRange.from+"_"+loadedRange.to+"_급식.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$("allergenList").innerHTML=allergens.map((a,i)=>"<span>"+(i+1)+". "+esc(a)+"</span>").join("");
+$("date").value=dateKST();showList();showSelected();loadMeals();
+
+</script>
+</body></html>
